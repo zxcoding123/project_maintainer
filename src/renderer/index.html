@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <meta name="color-scheme" content="light dark">
+  <title>Project Maintainer</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/main.js" type="module"></script>
+</head>
+<body>
+  <!-- Icon sprite (Lucide-style, stroke icons) -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6M9 13h6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+  </svg>
+
+  <!-- ===== Title bar (window controls are drawn by the OS on the right) ===== -->
+  <header class="titlebar">
+    <div class="brand">
+      <img src="../assets/icon.svg" alt="" width="20" height="20">
+      <span>Project Maintainer</span>
+    </div>
+    <button type="button" class="palette-trigger" id="palette-trigger" aria-keyshortcuts="Control+K">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <span>Search and open a project…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+  </header>
+
+  <div class="app">
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <button type="button" class="btn btn-primary btn-block" id="sidebar-add-btn">
+        <svg class="icon"><use href="#i-plus"/></svg> New project
+      </button>
+
+      <nav aria-label="Project filters" class="sidebar-nav">
+        <ul class="nav-list" id="smart-filters">
+          <li><button type="button" class="nav-item" data-filter="all"><svg class="icon"><use href="#i-layers"/></svg><span class="nav-label">All projects</span><span class="count" data-count="all"></span></button></li>
+          <li><button type="button" class="nav-item" data-filter="favorites"><svg class="icon"><use href="#i-star"/></svg><span class="nav-label">Favorites</span><span class="count" data-count="favorites"></span></button></li>
+          <li><button type="button" class="nav-item" data-filter="recent"><svg class="icon"><use href="#i-clock"/></svg><span class="nav-label">Recently opened</span><span class="count" data-count="recent"></span></button></li>
+          <li><button type="button" class="nav-item" data-filter="uncategorized"><svg class="icon"><use href="#i-inbox"/></svg><span class="nav-label">Uncategorized</span><span class="count" data-count="uncategorized"></span></button></li>
+        </ul>
+
+        <div class="section-head">
+          <h2 id="cat-heading">Categories</h2>
+          <button type="button" class="icon-btn" id="add-category-btn" aria-label="New category" title="New category">
+            <svg class="icon"><use href="#i-plus"/></svg>
+          </button>
+        </div>
+        <ul class="nav-list" id="category-list" aria-labelledby="cat-heading"></ul>
+        <p class="sidebar-hint" id="category-hint" hidden>Create categories to group your projects.</p>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" id="settings-btn"><svg class="icon"><use href="#i-settings"/></svg><span class="nav-label">Settings</span></button>
+      </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <main class="main">
+      <header class="toolbar">
+        <div class="title-wrap">
+          <span class="title-dot" id="view-dot" hidden></span>
+          <h1 id="view-title">All projects</h1>
+          <span class="badge" id="view-count"></span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="filter-box">
+            <svg class="icon"><use href="#i-filter"/></svg>
+            <input type="search" id="filter" placeholder="Filter" aria-label="Filter projects" aria-keyshortcuts="Control+F" autocomplete="off">
+          </label>
+          <select id="sort" aria-label="Sort by">
+            <option value="name">Name</option>
+            <option value="opened">Last opened</option>
+            <option value="added">Date added</option>
+            <option value="category">Category</option>
+          </select>
+          <div class="segmented" role="radiogroup" aria-label="Layout">
+            <label title="Grid"><input type="radio" name="view" value="grid"><svg class="icon"><use href="#i-grid"/></svg><span class="sr-only">Grid</span></label>
+            <label title="List"><input type="radio" name="view" value="list"><svg class="icon"><use href="#i-list"/></svg><span class="sr-only">List</span></label>
+          </div>
+          <button type="button" class="btn" id="import-btn" title="Add projects from the sub-folders of a folder">
+            <svg class="icon"><use href="#i-download"/></svg> Import
+          </button>
+        </div>
+      </header>
+
+      <section class="content" id="content">
+        <div id="project-view" class="projects grid"></div>
+        <div class="empty" id="empty-state" hidden>
+          <div class="empty-art" aria-hidden="true"><svg class="icon"><use href="#i-folder"/></svg></div>
+          <h2 id="empty-title"></h2>
+          <p id="empty-text"></p>
+          <div class="empty-actions" id="empty-actions"></div>
+        </div>
+      </section>
+
+      <div class="drop-overlay" id="drop-overlay" hidden>
+        <svg class="icon"><use href="#i-folder-plus"/></svg>
+        <div>Drop folders to add them</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <!-- ===== Command palette ===== -->
+  <dialog id="palette" class="palette" aria-label="Search and open" closedby="any">
+    <div class="palette-input">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <input type="text" id="palette-input" role="combobox" aria-expanded="true" aria-controls="palette-list"
+             aria-autocomplete="list" placeholder="Search projects, categories and commands…" autocomplete="off" spellcheck="false" autofocus>
+    </div>
+    <ul id="palette-list" class="palette-list" role="listbox" aria-label="Results"></ul>
+    <footer class="palette-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+      <span><kbd>Enter</kbd> open</span>
+      <span><kbd>Ctrl</kbd><kbd>Enter</kbd> new window</span>
+      <span><kbd>Shift</kbd><kbd>Enter</kbd> show in Explorer</span>
+    </footer>
+  </dialog>
+
+  <!-- ===== Project dialog ===== -->
+  <dialog id="project-dialog" aria-labelledby="project-dialog-title" closedby="closerequest">
+    <form method="dialog" id="project-form">
+      <h1 id="project-dialog-title">New project</h1>
+
+      <div class="field">
+        <label for="pf-path">Location</label>
+        <div class="path-row">
+          <input type="text" name="path" id="pf-path" required autofocus placeholder="C:\path\to\project" spellcheck="false" aria-describedby="pf-path-status">
+          <button type="button" class="btn" id="pf-browse"><svg class="icon"><use href="#i-folder"/></svg> Folder…</button>
+          <button type="button" class="btn" id="pf-browse-ws" title="Pick a .code-workspace file">Workspace…</button>
+        </div>
+        <p class="path-status" id="pf-path-status"></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pf-name">Name</label>
+          <input type="text" name="name" id="pf-name" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="pf-category">Category</label>
+          <select name="category" id="pf-category"></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pf-tags">Tags <small>comma separated</small></label>
+        <input type="text" name="tags" id="pf-tags" placeholder="client, api, prototype" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="pf-description">Notes</label>
+        <textarea name="description" id="pf-description" rows="3" placeholder="What is this project? Anything to remember?"></textarea>
+      </div>
+
+      <label class="check"><input type="checkbox" name="favorite" id="pf-favorite"> Pin to favorites</label>
+
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" formnovalidate class="btn">Cancel</button>
+        <button type="submit" value="save" class="btn btn-primary" id="pf-submit">Add project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Category dialog ===== -->
+  <dialog id="category-dialog" aria-labelledby="category-dialog-title" closedby="any">
+    <form method="dialog" id="category-form">
+      <h1 id="category-dialog-title">New category</h1>
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input type="text" name="name" id="cf-name" required autocomplete="off" autofocus maxlength="80">
+      </div>
+      <fieldset class="field">
+        <legend>Color</legend>
+        <div class="swatches" id="cf-swatches"></div>
+      </fieldset>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" formnovalidate class="btn">Cancel</button>
+        <button type="submit" value="save" class="btn btn-primary" id="cf-submit">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Import dialog ===== -->
+  <dialog id="import-dialog" class="wide" aria-labelledby="import-dialog-title" closedby="closerequest">
+    <form method="dialog" id="import-form">
+      <h1 id="import-dialog-title">Import projects</h1>
+      <p class="muted path-text" id="import-root"></p>
+      <div class="import-tools">
+        <label class="check"><input type="checkbox" id="import-all"> Select all</label>
+        <span class="muted" id="import-summary"></span>
+        <label class="inline-field">Add to
+          <select id="import-category"></select>
+        </label>
+      </div>
+      <ul class="import-list" id="import-list"></ul>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" formnovalidate class="btn">Cancel</button>
+        <button type="submit" value="save" class="btn btn-primary" id="import-submit">Import</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===== Settings dialog ===== -->
+  <dialog id="settings-dialog" class="wide" aria-labelledby="settings-dialog-title" closedby="any">
+    <form method="dialog" id="settings-form">
+      <h1 id="settings-dialog-title">Settings</h1>
+
+      <section class="settings-section">
+        <h2>Appearance</h2>
+        <div class="segmented segmented-lg" role="radiogroup" aria-label="Theme">
+          <label><input type="radio" name="theme" value="system"> System</label>
+          <label><input type="radio" name="theme" value="light"> Light</label>
+          <label><input type="radio" name="theme" value="dark"> Dark</label>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Visual Studio Code</h2>
+        <label class="check"><input type="checkbox" id="sf-reuse"> Open projects in the last active VS Code window instead of a new one</label>
+        <div class="field">
+          <label for="sf-codepath">VS Code executable <small>leave empty to detect automatically</small></label>
+          <div class="path-row">
+            <input type="text" id="sf-codepath" spellcheck="false" placeholder="Detect automatically" aria-describedby="sf-detected">
+            <button type="button" class="btn" id="sf-browse">Browse…</button>
+          </div>
+          <p class="path-status" id="sf-detected"></p>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>System</h2>
+        <label class="check"><input type="checkbox" id="sf-tray"> Keep running in the system tray when the window is closed</label>
+        <label class="check"><input type="checkbox" id="sf-login"> Start Project Maintainer in the background when I sign in</label>
+        <div class="field">
+          <label class="check"><input type="checkbox" id="sf-shortcut-on"> Global shortcut to open the quick switcher from anywhere</label>
+          <input type="text" id="sf-shortcut" placeholder="Control+Alt+P" spellcheck="false" aria-describedby="sf-shortcut-status">
+          <p class="path-status" id="sf-shortcut-status"></p>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2>Data</h2>
+        <p class="muted path-text" id="sf-datapath"></p>
+        <p class="muted small">A backup is kept automatically each day (last 14 days).</p>
+        <div class="button-row">
+          <button type="button" class="btn" id="sf-export">Export…</button>
+          <button type="button" class="btn" id="sf-restore">Restore from backup…</button>
+          <button type="button" class="btn" id="sf-open-folder">Open data folder</button>
+        </div>
+      </section>
+
+      <div class="dialog-actions">
+        <span class="muted small version" id="sf-version"></span>
+        <button type="submit" value="cancel" formnovalidate class="btn">Cancel</button>
+        <button type="submit" value="save" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

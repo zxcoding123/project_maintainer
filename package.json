@@ -1,0 +1,43 @@
+{
+  "name": "project-maintainer",
+  "productName": "Project Maintainer",
+  "version": "2.0.0",
+  "description": "Organize your projects into categories and open them in Visual Studio Code.",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "icons": "electron scripts/render-icon.js",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.local.projectmaintainer",
+    "productName": "Project Maintainer",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Project Maintainer"
+    }
+  }
+}
