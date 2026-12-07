@@ -201,6 +201,7 @@ if (!app.requestSingleInstanceLock()) {
     registerIpc({
       store,
       getWindow: () => mainWindow,
+      showWindow,
       applyTheme,
       setGlobalShortcut,
       consumeLaunchCommand: () => { const c = pendingCommand; pendingCommand = null; return c; },

@@ -34,6 +34,7 @@ contextBridge.exposeInMainWorld('api', {
   openUrl: (url) => invoke('shell:openUrl', url),
 
   // app
+  showWindow: () => invoke('app:showWindow'),
   setTheme: (theme) => invoke('app:setTheme', theme),
   setShortcut: (accel) => invoke('app:setShortcut', accel),
   getLoginItem: () => invoke('app:getLoginItem'),

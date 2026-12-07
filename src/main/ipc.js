@@ -6,7 +6,7 @@ const path = require('node:path');
 const launcher = require('./launcher');
 const inspector = require('./inspector');
 
-function registerIpc({ store, getWindow, applyTheme, setGlobalShortcut, consumeLaunchCommand }) {
+function registerIpc({ store, getWindow, showWindow, applyTheme, setGlobalShortcut, consumeLaunchCommand }) {
   const win = () => getWindow();
   const handle = (channel, fn) => ipcMain.handle(channel, (_e, ...args) => fn(...args));
 
@@ -98,6 +98,7 @@ function registerIpc({ store, getWindow, applyTheme, setGlobalShortcut, consumeL
   handle('shell:openUrl', (url) => launcher.openUrl(url));
 
   // ----- app -----
+  handle('app:showWindow', () => { showWindow(); });
   handle('app:setTheme', (theme) => applyTheme(theme));
   handle('app:setShortcut', (accel) => setGlobalShortcut(accel));
   handle('app:shortcutRegistered', (accel) => !!accel && globalShortcut.isRegistered(accel));

@@ -6,6 +6,9 @@ import { toast } from './toast.js';
 
 function report(res, p) {
   if (res?.ok) return true;
+  // The request may have come from the tray while the window is hidden:
+  // bring it up so the "Locate…" prompt or error is actually seen.
+  api.showWindow();
   if (res?.missing && p) {
     refreshInfo([p]);
     toast(`Can't find “${p.name}”. Was it moved?`, { tone: 'warn', action: { label: 'Locate…', run: () => locateProject(p) } });

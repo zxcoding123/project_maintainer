@@ -21,6 +21,7 @@ npm run icons      # re-render the PNG icons after editing src/assets/icon.svg
 - Filter the current view by name, path, tag, notes, tech stack or git branch.
 
 **Open fast**
+- **System tray**: closing the window keeps the app running in the tray. Click the tray icon to show or hide the window. Right-click it for the quick switcher, new project, and your recent and favorite projects. Use **Quit** in that menu (or Ctrl+Q) to exit; turn this off in Settings.
 - **Ctrl+K**: a quick switcher that fuzzy-searches every project. Enter opens it in VS Code, Ctrl+Enter opens a new window, Shift+Enter shows it in Explorer. It also runs commands ("New project", "Show category: …").
 - An optional **global shortcut** (Settings) opens the switcher from anywhere in Windows.
 - The **taskbar jump list** (right-click the app icon) lists your 8 most recent projects.
@@ -52,6 +53,7 @@ npm run icons      # re-render the PNG icons after editing src/assets/icon.svg
 | F2 | Edit project |
 | S | Pin / unpin favorite |
 | Delete | Remove (undoable) |
+| Ctrl+Q | Quit (closing the window only hides it to the tray) |
 
 ## Architecture
 
@@ -59,6 +61,7 @@ npm run icons      # re-render the PNG icons after editing src/assets/icon.svg
 src/
   main/              Electron main process
     index.js         app lifecycle, window, theme, global shortcut, jump list
+    tray.js          system tray icon and its menu
     ipc.js           every renderer ↔ main channel in one place
     store.js         validated JSON storage, debounced atomic writes, daily backups
     launcher.js      VS Code / terminal / Explorer / browser launching
